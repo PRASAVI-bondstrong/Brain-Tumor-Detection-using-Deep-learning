@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interior Cost Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+  <!-- Step 1: BHK Type -->
+  <div id="step-1" class="max-w-xl mx-auto p-6 bg-white rounded-lg shadow mt-10">
+    <h2 class="text-2xl font-bold text-center mb-2">Select your BHK type</h2>
+    <p class="text-center mb-6 text-gray-600">To know more about this, <a href="#" class="text-red-500">click here</a></p>
+
+    <form>
+      <div class="space-y-4">
+        <label class="block p-4 border rounded-lg cursor-pointer hover:border-green-500">
+          <input type="radio" name="bhk" value="1" class="mr-3" /> 1 BHK
+        </label>
+        <label class="block p-4 border rounded-lg cursor-pointer hover:border-green-500">
+          <input type="radio" name="bhk" value="2" class="mr-3" /> 2 BHK
+        </label>
+        <label class="block p-4 border rounded-lg cursor-pointer hover:border-green-500">
+          <input type="radio" name="bhk" value="3" class="mr-3" /> 3 BHK
+        </label>
+        <label class="block p-4 border rounded-lg cursor-pointer hover:border-green-500">
+          <input type="radio" name="bhk" value="4" class="mr-3" /> 4 BHK
+        </label>
+        <label class="block p-4 border rounded-lg cursor-pointer hover:border-green-500">
+          <input type="radio" name="bhk" value="5" class="mr-3" /> 5 BHK+
+        </label>
+      </div>
+
+      <div class="flex justify-between mt-8">
+        <button disabled class="text-pink-400 font-semibold" type="button">BACK</button>
+        <button onclick="nextStep()" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition" type="button">NEXT</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Step 2: Rooms to Design -->
+  <div id="step-2" class="hidden max-w-xl mx-auto p-6 bg-white rounded-lg shadow mt-10">
+    <h2 class="text-2xl font-bold text-center mb-2">Select the rooms you’d like us to design</h2>
+    <p class="text-center mb-6 text-gray-600">To know more about this, <a href="#" class="text-red-500">click here</a></p>
+
+    <div id="room-list" class="space-y-4"></div>
+
+    <div class="flex justify-between mt-8">
+      <button onclick="backStep()" class="text-pink-500 font-semibold hover:underline">BACK</button>
+      <button onclick="nextToStep3()" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition" type="button">NEXT</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Pick Your Package -->
+  <div id="step-3" class="hidden max-w-xl mx-auto p-6 bg-white rounded-lg shadow mt-10">
+    <h2 class="text-2xl font-bold text-center mb-6">Pick your package</h2>
+    <div class="space-y-6">
+      <label class="block border rounded-lg p-4 cursor-pointer hover:border-green-500">
+        <input type="radio" name="package" class="mr-3" />
+        <strong>Essentials (₹₹)</strong><br />
+        <span class="text-sm text-gray-600">Affordable pricing, convenient designs, and basic accessories.</span>
+        <img src="pictumor/cal2.jpg" alt="Essentials" class="w-full mt-2 rounded-lg" />
+      </label>
+      <label class="block border rounded-lg p-4 cursor-pointer hover:border-green-500">
+        <input type="radio" name="package" class="mr-3" />
+        <strong>Premium (₹₹₹)</strong><br />
+        <span class="text-sm text-gray-600">Mid-range pricing, premium designs, wide range of accessories.</span>
+        <img src="pictumor/cal4.jpg" alt="Premium" class="w-full mt-2 rounded-lg" />
+      </label>
+      <label class="block border rounded-lg p-4 cursor-pointer hover:border-green-500">
+        <input type="radio" name="package" class="mr-3" />
+        <strong>Luxe (₹₹₹₹)</strong><br />
+        <span class="text-sm text-gray-600">High-end solutions for the ultimate interior experience.</span>
+        <img src="pictumor/cal3.jpg" alt="Luxe" class="w-full mt-2 rounded-lg" />
+      </label>
+    </div>
+ <!-- Step 4: Pick Your Package -->
+    <div class="flex justify-between mt-8">
+      <button onclick="backToStep2()" class="text-pink-500 font-semibold hover:underline">BACK</button>
+      <button onclick="nextToStep4()" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition">NEXT</button>
+    </div>
+  </div>
+
+<div id="step-4" class="hidden max-w-xl mx-auto p-6 bg-white rounded-lg shadow mt-10">
+    <h2 class="text-2xl font-bold text-center mb-4">Your estimate is almost ready</h2>
+    <form id="info-form" class="space-y-4">
+      <input type="text" id="name" name="name" placeholder="Name" class="w-full p-3 border rounded" required />
+      <input type="email" id="email" name="email" placeholder="Email ID" class="w-full p-3 border rounded" required />
+      <input type="tel" id="phone" name="phone" placeholder="Phone number" class="w-full p-3 border rounded" required pattern="[0-9]{10}" />
+      <input type="text" id="property" name="property" placeholder="Property Name" class="w-full p-3 border rounded" required />
+
+      <div class="flex items-center">
+        <input type="checkbox" id="whatsapp" class="mr-2" />
+        <label for="whatsapp">Send me updates on WhatsApp</label>
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <button onclick="backToStep3()" class="text-pink-500 font-semibold hover:underline" type="button">BACK</button>
+        <button class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition" type="submit">SUBMIT</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- OTP Modal -->
+  <div id="otp-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+      <h3 class="text-lg font-bold mb-4">OTP Verification</h3>
+      <p class="mb-2">Please enter the OTP sent to your number</p>
+      <input type="text" id="otp-input" class="w-full p-2 border rounded mb-4" placeholder="Enter OTP" />
+      <button onclick="verifyOTP()" class="bg-green-500 text-white w-full py-2 rounded mb-2">Verify</button>
+      <div id="resend-section" class="text-center text-sm text-gray-500">Resend OTP in <span id="timer">30</span> sec</div>
+      <button id="resend-btn" onclick="resendOTP()" class="hidden text-blue-500 mt-2 underline">Resend OTP</button>
+    </div>
+  </div>
+
+  <script>
+    const rooms = ['Living Room', 'Kitchen', 'Bedroom', 'Bathroom', 'Dining'];
+    const roomList = document.getElementById('room-list');
+    const counts = {};
+    let selectedBHK = 1;
+    rooms.forEach(room => counts[room] = 1);
+
+    function nextStep() {
+      const selected = document.querySelector('input[name="bhk"]:checked');
+      if (!selected) return alert('Please select a BHK type.');
+      selectedBHK = parseInt(selected.value);
+
+      roomList.innerHTML = '';
+      rooms.forEach(room => {
+        const div = document.createElement('div');
+        div.className = 'flex justify-between items-center border p-4 rounded-lg';
+        div.innerHTML = `
+          <span>${room}</span>
+          <div class="flex items-center space-x-2">
+            <button class="bg-red-400 text-white w-6 h-6 rounded-full" onclick="changeCount('${room}', -1)">-</button>
+            <span id="count-${room}" class="w-6 text-center">1</span>
+            <button class="bg-red-400 text-white w-6 h-6 rounded-full" onclick="changeCount('${room}', 1)">+</button>
+          </div>
+        `;
+        roomList.appendChild(div);
+        counts[room] = 1;
+      });
+
+      document.getElementById('step-1').style.display = 'none';
+      document.getElementById('step-2').style.display = 'block';
+    }
+
+    function backStep() {
+      document.getElementById('step-2').style.display = 'none';
+      document.getElementById('step-1').style.display = 'block';
+    }
+
+    function nextToStep3() {
+      document.getElementById('step-2').style.display = 'none';
+      document.getElementById('step-3').style.display = 'block';
+    }
+
+    function backToStep2() {
+      document.getElementById('step-3').style.display = 'none';
+      document.getElementById('step-2').style.display = 'block';
+    }
+
+    function nextToStep4() {
+      document.getElementById('step-3').style.display = 'none';
+      document.getElementById('step-4').style.display = 'block';
+    }
+
+    function backToStep3() {
+      document.getElementById('step-4').style.display = 'none';
+      document.getElementById('step-3').style.display = 'block';
+    }
+
+    function changeCount(room, delta) {
+      const maxAllowed = selectedBHK;
+      counts[room] = Math.min(maxAllowed, Math.max(1, counts[room] + delta));
+      document.getElementById(`count-${room}`).innerText = counts[room];
+    }
+
+    // Handle form submission
+    document.getElementById('info-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const phone = document.getElementById('phone').value;
+      const phoneValid = /^[0-9]{10}$/.test(phone);
+      if (!phoneValid) return alert('Please enter a valid 10-digit phone number.');
+
+      fetch('send_otp.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: `phone=${phone}`
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'sent') {
+            document.getElementById('otp-modal').classList.remove('hidden');
+            startTimer();
+          } else {
+            alert('Failed to send OTP.');
+          }
+        });
+    });
+
+    function verifyOTP() {
+      const otp = document.getElementById('otp-input').value;
+      fetch('verify.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: `otp=${otp}`
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'verified') {
+            const email = document.getElementById('email').value;
+            fetch('email.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+              },
+              body: `email=${email}`
+            }).then(() => {
+              alert('Form Submitted Successfully!');
+              document.getElementById('otp-modal').classList.add('hidden');
+            });
+          } else {
+            alert('Invalid OTP! Please try again.');
+          }
+        });
+    }
+
+    let timerInterval;
+    function startTimer() {
+      let countdown = 30;
+      document.getElementById('resend-btn').classList.add('hidden');
+      document.getElementById('resend-section').style.display = 'block';
+      document.getElementById('timer').innerText = countdown;
+
+      timerInterval = setInterval(() => {
+        countdown--;
+        document.getElementById('timer').innerText = countdown;
+        if (countdown <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById('resend-section').style.display = 'none';
+          document.getElementById('resend-btn').classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function resendOTP() {
+      const phone = document.getElementById('phone').value;
+      fetch('send.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: `phone=${phone}`
+      }).then(res => res.json())
+        .then(data => {
+          if (data.status === 'sent') {
+            alert('OTP resent successfully.');
+            startTimer();
+          } else {
+            alert('Failed to resend OTP.');
+          }
+        });
+    }
+  </script>
+</body>
+
+</html>

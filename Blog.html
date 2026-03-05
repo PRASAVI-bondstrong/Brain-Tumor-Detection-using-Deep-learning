@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+     <html lang="en">
+     <head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>HealthScan Blog - Brain Health Resources</title>
+         <style>
+             :root {
+                 --primary: #2c7873;
+                 --secondary: #6fb98f;
+                 --accent: #f8b400;
+                 --light: #f5f5f5;
+                 --dark: #333;
+                 --gray: #777;
+             }
+             
+             * {
+                 margin: 0;
+                 padding: 0;
+                 box-sizing: border-box;
+             }
+             
+             body {
+                 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                 line-height: 1.6;
+                 color: var(--dark);
+                 background-color: #f9f9f9;
+             }
+             
+             header {
+                 background: linear-gradient(135deg, var(--primary), var(--secondary));
+                 color: white;
+                 padding: 2rem 0;
+                 text-align: center;
+                 position: relative;
+                 overflow: hidden;
+             }
+             
+             .header-content {
+                 position: relative;
+                 z-index: 2;
+             }
+             
+             header::before {
+                 content: '';
+                 position: absolute;
+                 top: 0;
+                 left: 0;
+                 width: 100%;
+                 height: 100%;
+                 background: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+                 opacity: 0.2;
+                 z-index: 1;
+             }
+             
+             h1 {
+                 font-size: 2.5rem;
+                 margin-bottom: 1rem;
+             }
+             
+             .subtitle {
+                 font-size: 1.2rem;
+                 opacity: 0.9;
+                 max-width: 800px;
+                 margin: 0 auto;
+             }
+             
+             .container {
+                 max-width: 1200px;
+                 margin: 0 auto;
+                 padding: 0 20px;
+             }
+             
+             .blog-grid {
+                 display: grid;
+                 grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                 gap: 30px;
+                 padding: 3rem 0;
+             }
+             
+             .blog-card {
+                 background: white;
+                 border-radius: 8px;
+                 overflow: hidden;
+                 box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                 transition: transform 0.3s ease, box-shadow 0.3s ease;
+             }
+             
+             .blog-card:hover {
+                 transform: translateY(-5px);
+                 box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+             }
+             
+             .card-image {
+                 height: 200px;
+                 overflow: hidden;
+             }
+             
+             .card-image img {
+                 width: 100%;
+                 height: 100%;
+                 object-fit: cover;
+                 transition: transform 0.5s ease;
+             }
+             
+             .blog-card:hover .card-image img {
+                 transform: scale(1.05);
+             }
+             
+             .card-content {
+                 padding: 1.5rem;
+             }
+             
+             .category {
+                 display: inline-block;
+                 background-color: var(--accent);
+                 color: white;
+                 padding: 0.3rem 0.8rem;
+                 border-radius: 20px;
+                 font-size: 0.8rem;
+                 font-weight: bold;
+                 margin-bottom: 0.8rem;
+             }
+             
+             .card-content h3 {
+                 font-size: 1.4rem;
+                 margin-bottom: 0.8rem;
+                 color: var(--primary);
+             }
+             
+             .card-content p {
+                 color: var(--gray);
+                 margin-bottom: 1.2rem;
+             }
+             
+             .read-more {
+                 display: inline-block;
+                 color: var(--primary);
+                 font-weight: bold;
+                 text-decoration: none;
+                 border-bottom: 2px solid var(--accent);
+                 padding-bottom: 2px;
+                 transition: all 0.3s ease;
+             }
+             
+             .read-more:hover {
+                 color: var(--secondary);
+                 border-bottom-color: var(--secondary);
+             }
+             
+             .newsletter {
+                 background-color: var(--light);
+                 padding: 3rem 0;
+                 text-align: center;
+                 margin: 2rem 0;
+             }
+             
+             .newsletter h2 {
+                 margin-bottom: 1rem;
+                 color: var(--primary);
+             }
+             
+             .newsletter p {
+                 max-width: 600px;
+                 margin: 0 auto 1.5rem;
+                 color: var(--gray);
+             }
+             
+             .newsletter-form {
+                 display: flex;
+                 max-width: 500px;
+                 margin: 0 auto;
+             }
+             
+             .newsletter-form input {
+                 flex: 1;
+                 padding: 0.8rem;
+                 border: 1px solid #ddd;
+                 border-radius: 4px 0 0 4px;
+                 font-size: 1rem;
+             }
+             
+             .newsletter-form button {
+                 background-color: var(--accent);
+                 color: white;
+                 border: none;
+                 padding: 0 1.5rem;
+                 border-radius: 0 4px 4px 0;
+                 cursor: pointer;
+                 font-weight: bold;
+                 transition: background-color 0.3s ease;
+             }
+             
+             .newsletter-form button:hover {
+                 background-color: var(--primary);
+             }
+             
+             footer {
+                 background-color: var(--dark);
+                 color: white;
+                 text-align: center;
+                 padding: 2rem 0;
+                 margin-top: 3rem;
+             }
+             
+             .social-links {
+                 margin: 1rem 0;
+             }
+             
+             .social-links a {
+                 color: white;
+                 margin: 0 10px;
+                 font-size: 1.2rem;
+                 transition: color 0.3s ease;
+             }
+             
+             .social-links a:hover {
+                 color: var(--accent);
+             }
+             
+             @media (max-width: 768px) {
+                 .blog-grid {
+                     grid-template-columns: 1fr;
+                 }
+                 
+                 .newsletter-form {
+                     flex-direction: column;
+                 }
+                 
+                 .newsletter-form input,
+                 .newsletter-form button {
+                     width: 100%;
+                     border-radius: 4px;
+                 }
+                 
+                 .newsletter-form button {
+                     margin-top: 10px;
+                     padding: 0.8rem;
+                 }
+             }
+         </style>
+     </head>
+     <body>
+         <header>
+             <div class="header-content">
+                 <h1>HealthScan Blog</h1>
+                 <p class="subtitle">Your trusted resource for brain health education, patient stories, research updates, and caregiver support</p>
+             </div>
+         </header>
+         
+         <div class="container">
+             <div class="blog-grid">
+                 <!-- Educational Article -->
+                 <article class="blog-card">
+                     <div class="card-image">
+                         <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Brain scan image">
+                     </div>
+                     <div class="card-content">
+                         <span class="category">Education</span>
+                         <h3>Understanding Brain Tumors: Types and Symptoms</h3>
+                         <p>Learn about the different types of brain tumors, their symptoms, and when to seek medical advice from our expert neurologists.</p>
+                         <a href="#" class="read-more">Read Article →</a>
+                     </div>
+                 </article>
+                 
+                 <!-- Patient Story -->
+                 <article class="blog-card">
+                     <div class="card-image">
+                         <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Patient smiling">
+                     </div>
+                     <div class="card-content">
+                         <span class="category">Patient Story</span>
+                         <h3>My Journey: Overcoming a Brain Tumor Diagnosis</h3>
+                         <p>An inspiring anonymous story of hope and recovery from one of our patients who successfully completed treatment.</p>
+                         <a href="#" class="read-more">Read Story →</a>
+                     </div>
+                 </article>
+                 
+                 <!-- Research Update -->
+                 <article class="blog-card">
+                     <div class="card-image">
+                         <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Medical research">
+                     </div>
+                     <div class="card-content">
+                         <span class="category">Research</span>
+                         <h3>Breakthrough in Brain Tumor Treatment: 2025 Update</h3>
+                         <p>The latest developments in brain tumor research and what they mean for future treatment options.</p>
+                         <a href="#" class="read-more">Read Update →</a>
+                     </div>
+                 </article>
+                 
+                 <!-- News/Event -->
+                 <article class="blog-card">
+                     <div class="card-image">
+                         <img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Awareness ribbon">
+                     </div>
+                     <div class="card-content">
+                         <span class="category">News</span>
+                         <h3>National Brain Tumor Awareness Month 2025 Events</h3>
+                         <p>Join us for special events, fundraisers, and educational programs throughout May 2025.</p>
+                         <a href="#" class="read-more">Learn More →</a>
+                     </div>
+                 </article>
+                 
+                 <!-- Caregiver Tips -->
+                 <article class="blog-card">
+                     <div class="card-image">
+                         <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Caregiver helping patient">
+                     </div>
+                     <div class="card-content">
+                         <span class="category">Resources</span>
+                         <h3>10 Essential Tips for Brain Tumor Caregivers</h3>
+                         <p>Practical advice for those caring for loved ones with brain tumors, from managing medications to self-care.</p>
+                         <a href="#" class="read-more">Read Tips →</a>
+                     </div>
+                 </article>
+                 
+                 <!-- App Guide -->
+                 <article class="blog-card">
+                     <div class="card-image">
+                         <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Mobile app interface">
+                     </div>
+                     <div class="card-content">
+                         <span class="category">Guide</span>
+                         <h3>How to Use the HealthScan Mobile App: A Complete Guide</h3>
+                         <p>Step-by-step instructions for getting the most out of our brain health monitoring application.</p>
+                         <a href="#" class="read-more">View Guide →</a>
+                     </div>
+                 </article>
+             </div>
+         </div>
+         
+         <section class="newsletter">
+             <div class="container">
+                 <h2>Stay Updated</h2>
+                 <p>Subscribe to our newsletter for the latest articles, research updates, and event announcements delivered to your inbox.</p>
+                 <form class="newsletter-form">
+                     <input type="email" placeholder="Enter your email address" required>
+                     <button type="submit">Subscribe</button>
+                 </form>
+             </div>
+         </section>
+         
+         <footer>
+             <div class="container">
+                 <h3>HealthScan</h3>
+                 <p>Compassionate care and innovative solutions for brain health</p>
+                 <div class="social-links">
+                     <a href="#" aria-label="Facebook">📘</a>
+                     <a href="#" aria-label="Twitter">🐦</a>
+                     <a href="#" aria-label="Instagram">📷</a>
+                     <a href="#" aria-label="YouTube">▶️</a>
+                 </div>
+                 <p>© 2025 HealthScan. All rights reserved.</p>
+                 <!-- Future enhancement: Comment section placeholder -->
+                 <p style="margin-top: 1rem; font-style: italic;">We value your feedback! Comment functionality coming soon.</p>
+             </div>
+         </footer>
+     </body>
+     </html>

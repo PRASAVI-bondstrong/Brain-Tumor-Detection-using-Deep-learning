@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - HealthScan</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 100%);
+      min-height: 100vh;
+    }
+
+    /* Header Styles */
+    .top-bar {
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      color: white;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .top-bar .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-header {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .main-header .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0891b2;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: #0891b2;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #0891b2, #06b6d4, #22d3ee);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      25% { transform: translateY(-20px) translateX(10px); }
+      50% { transform: translateY(-10px) translateX(-10px); }
+      75% { transform: translateY(-30px) translateX(5px); }
+    }
+
+    .hero-section .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-section h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      animation: slideInUp 1s ease-out;
+    }
+
+    .hero-section p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      animation: slideInUp 1s ease-out 0.2s both;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Content Sections */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section {
+      margin-bottom: 80px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .section-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(8, 145, 178, 0.15);
+    }
+
+    .section-card h2 {
+      color: #0891b2;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .section-card h2 i {
+      font-size: 2rem;
+    }
+
+    .section-card p {
+      color: #64748b;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .section-card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .section-card ul li {
+      color: #64748b;
+      font-size: 1.1rem;
+      padding: 12px 0;
+      padding-left: 30px;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .section-card ul li:hover {
+      transform: translateX(10px);
+    }
+
+    .section-card ul li::before {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: #0891b2;
+    }
+
+    /* FoodWala Section */
+    .food-section {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .food-section h2 {
+      color: #0891b2;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .food-box {
+      padding: 30px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      animation: fadeInScale 0.6s ease;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .food-include {
+      border: 2px solid #10b981;
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    }
+
+    .food-avoid {
+      border: 2px solid #ef4444;
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    }
+
+    .food-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .food-box h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .food-include h3 {
+      color: #059669;
+    }
+
+    .food-avoid h3 {
+      color: #dc2626;
+    }
+
+    .food-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .food-box ul li {
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      color: #374151;
+    }
+
+    .food-include ul li::before {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: #10b981;
+    }
+
+    .food-avoid ul li::before {
+      content: '\f00d';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: #ef4444;
+    }
+
+    .italic {
+      font-style: italic;
+      color: #dc2626;
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background: #fef2f2;
+      border-radius: 10px;
+    }
+
+    /* Carousel Section */
+    .carousel-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-card {
+      min-width: 100%;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+
+    .carousel-card:hover {
+      transform: scale(1.05);
+    }
+
+    .carousel-card img {
+      max-width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .carousel-card h3 {
+      color: #0891b2;
+      margin-bottom: 10px;
+    }
+
+    .carousel-card p {
+      color: #64748b;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      color: white;
+      border: none;
+      padding: 15px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .carousel-arrow:hover {
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 8px 20px rgba(8, 145, 178, 0.4);
+    }
+
+    .left-0 {
+      left: 10px;
+    }
+
+    .right-0 {
+      right: 10px;
+    }
+
+    /* Popup Styles */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .popup-overlay.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      animation: slideDown 0.4s ease;
+    }
+
+    .popup h3 {
+      color: #0891b2;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .popup p {
+      color: #64748b;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .popup button {
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .popup button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(8, 145, 178, 0.3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer Styles */
+    footer {
+      background: #1e293b;
+      color: white;
+      padding: 60px 0 20px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      color: #0891b2;
+      margin-bottom: 20px;
+    }
+
+    .footer-section p,
+    .footer-section a {
+      color: #94a3b8;
+      text-decoration: none;
+      line-height: 1.8;
+    }
+
+    .footer-section a:hover {
+      color: #0891b2;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #334155;
+      padding-top: 20px;
+      text-align: center;
+      color: #94a3b8;
+    }
+
+    .footer-socials {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-socials a {
+      color: white;
+      margin: 0 15px;
+      font-size: 24px;
+      transition: color 0.3s;
+    }
+
+    .footer-socials a:hover {
+      color: #0891b2;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+
+      .food-grid,
+      .carousel-section {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .section-card h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div>
+        <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+        <span style="margin-left: 20px;"><i class="fas fa-envelope"></i> info@healthscan.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-heartbeat"></i> HealthScan
+      </div>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Program.html">Programs</a></li>
+          <li><a href="Plans.html">Plans</a></li>
+          <li><a href="Blog.html">Blog</a></li>
+          <li><a href="Podcast">Podcast</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1>About HealthScan</h1>
+      <p>Empowering healthcare with AI-powered medical imaging and diagnostics</p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <div class="container">
+    <section class="section">
+      <div class="section-card">
+        <h2><i class="fas fa-users"></i> Who We Are</h2>
+        <p>We are a team of engineers, doctors, and data scientists working to make brain tumor detection more accurate and accessible using AI technology. Our mission is to revolutionize healthcare through cutting-edge artificial intelligence and machine learning technologies.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-card">
+        <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+        <p>To develop AI-powered solutions that provide early and precise brain tumor diagnosis, especially in underserved areas. We aim to democratize access to advanced medical imaging analysis and make early disease detection available to everyone, everywhere.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-card">
+        <h2><i class="fas fa-lightbulb"></i> Our Innovation</h2>
+        <ul>
+          <li>Deep learning for tumor type detection</li>
+          <li>Fast and accurate MRI/CT scan analysis</li>
+          <li>Doctor-friendly dashboard with results</li>
+          <li>Mobile-ready application for remote areas</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-card">
+        <h2><i class="fas fa-heart"></i> Why It Matters</h2>
+        <p>Brain tumors often go undiagnosed until severe. Our solution reduces delays and supports doctors with fast, AI-powered results. Early detection can significantly improve patient outcomes and save lives.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-card">
+        <h2><i class="fas fa-user-md"></i> Our Team</h2>
+        <ul>
+          <li>AI Engineers and Developers</li>
+          <li>Medical Professionals & Neurologists</li>
+          <li>UX Designers for ease-of-use</li>
+          <li>Data Privacy and Ethics Experts</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-card">
+        <h2><i class="fas fa-eye"></i> Our Vision</h2>
+        <p>To deploy our solution in hospitals, clinics, and mobile health units to ensure no brain tumor goes undetected. We envision a world where AI-powered healthcare tools enable faster, more accurate diagnoses, ultimately saving lives and improving patient outcomes.</p>
+      </div>
+    </section>
+
+    <!-- FoodWala Section -->
+    <section class="section">
+      <div class="food-section">
+        <h2>🍎 FoodWala – Diet for Brain Tumor Patients</h2>
+        <div class="food-grid">
+          <div class="food-box food-include" onclick="showPopup('Healthy Foods', 'Includes foods rich in antioxidants, healthy fats and proteins.')">
+            <h3><i class="fas fa-check-circle"></i> Foods to Include</h3>
+            <ul>
+              <li>Berries, spinach, broccoli (antioxidants)</li>
+              <li>Whole grains: oats, quinoa, brown rice</li>
+              <li>Eggs, fish, legumes, tofu (lean proteins)</li>
+              <li>Healthy fats: olive oil, avocados, nuts</li>
+              <li>Anti-inflammatory: turmeric, garlic, green tea</li>
+            </ul>
+          </div>
+          <div class="food-box food-avoid" onclick="showPopup('Unhealthy Foods', 'Avoid fried, processed, sugary, and high caffeine foods.')">
+            <h3><i class="fas fa-times-circle"></i> Foods to Avoid</h3>
+            <ul>
+              <li>Processed meats, salty snacks</li>
+              <li>Sugary foods and soft drinks</li>
+              <li>Fried foods, trans fats</li>
+              <li>Alcohol and high caffeine intake</li>
+            </ul>
+          </div>
+        </div>
+        <p class="italic">⚠ Always consult your doctor or dietician before changing your diet.</p>
+
+        <!-- Carousel Section -->
+        <div class="carousel-section">
+          <!-- Healthy Carousel -->
+          <div class="carousel-wrapper">
+            <div id="healthyCarousel" class="carousel-inner">
+              <div class="carousel-card" onclick="showPopup('Eggs', 'Rich in protein and healthy fats. Benefit: 75%')">
+                <img src="{{ url_for('static', filename='healthpics/eggs.jpg') }}" alt="Eggs" onerror="this.src='https://via.placeholder.com/300x200?text=Eggs'">
+                <h3>Eggs</h3>
+                <p>Rich in protein. <strong>Benefit: 75%</strong></p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Broccoli', 'Rich in antioxidants. Helps reduce inflammation. Benefit: 85%')">
+                <img src="{{ url_for('static', filename='healthpics/spinach.jpg') }}" alt="Broccoli" onerror="this.src='https://via.placeholder.com/300x200?text=Broccoli'">
+                <h3>Broccoli</h3>
+                <p>Reduces inflammation. <strong>Benefit: 85%</strong></p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Blueberry', 'High in antioxidants. Supports cognitive health. Benefit: 80%')">
+                <img src="{{ url_for('static', filename='healthpics/bluberry.jpg') }}" alt="Blueberry" onerror="this.src='https://via.placeholder.com/300x200?text=Blueberry'">
+                <h3>Blueberry</h3>
+                <p>Supports cognitive health. <strong>Benefit: 80%</strong></p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Fish', 'Rich in omega-3 fatty acids. Supports brain health. Benefit: 80%')">
+                <img src="{{ url_for('static', filename='healthpics/fish1.jpg') }}" alt="Fish" onerror="this.src='https://via.placeholder.com/300x200?text=Fish'">
+                <h3>Fish</h3>
+                <p>Omega-3s for brain health. <strong>Benefit: 80%</strong></p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Tofu', 'Plant-based protein. Protects brain cells. Benefit: 70%')">
+                <img src="{{ url_for('static', filename='healthpics/togu.jpg') }}" alt="Tofu" onerror="this.src='https://via.placeholder.com/300x200?text=Tofu'">
+                <h3>Tofu</h3>
+                <p>Protects brain cells. <strong>Benefit: 70%</strong></p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Green Tea', 'Antioxidants reduce inflammation. Benefit: 65%')">
+                <img src="{{ url_for('static', filename='healthpics/green tea.jpg') }}" alt="Green Tea" onerror="this.src='https://via.placeholder.com/300x200?text=Green+Tea'">
+                <h3>Green Tea</h3>
+                <p>Reduces inflammation. <strong>Benefit: 65%</strong></p>
+              </div>
+            </div>
+            <button onclick="prevSlide('healthyCarousel')" class="carousel-arrow left-0">❮</button>
+            <button onclick="nextSlide('healthyCarousel')" class="carousel-arrow right-0">❯</button>
+          </div>
+
+          <!-- Unhealthy Carousel -->
+          <div class="carousel-wrapper">
+            <div id="unhealthyCarousel" class="carousel-inner">
+              <div class="carousel-card" onclick="showPopup('Salty Fries', 'High in sodium, harms brain health.')">
+                <img src="{{ url_for('static', filename='healthpics/fries.jpg') }}" alt="Salty Fries" onerror="this.src='https://via.placeholder.com/300x200?text=Salty+Fries'">
+                <h3>Salty Fries</h3>
+                <p>Harms brain health. Avoid!</p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('High Caffeine Drinks', 'Increases inflammation. Avoid!')">
+                <img src="{{ url_for('static', filename='healthpics/caffeine.jpg') }}" alt="High Caffeine Drinks" onerror="this.src='https://via.placeholder.com/300x200?text=Caffeine'">
+                <h3>High Caffeine Drinks</h3>
+                <p>Increases inflammation. Avoid!</p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Alcohol', 'Negatively impacts brain function. Avoid!')">
+                <img src="{{ url_for('static', filename='healthpics/alcohol.jpg') }}" alt="Alcohol" onerror="this.src='https://via.placeholder.com/300x200?text=Alcohol'">
+                <h3>Alcohol</h3>
+                <p>Harms brain function. Avoid!</p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Fried Foods', 'High in trans fats, promotes inflammation.')">
+                <img src="{{ url_for('static', filename='healthpics/momos.jpg') }}" alt="Fried Foods" onerror="this.src='https://via.placeholder.com/300x200?text=Fried+Foods'">
+                <h3>Fried Foods</h3>
+                <p>Promotes inflammation. Avoid!</p>
+              </div>
+              <div class="carousel-card" onclick="showPopup('Processed Meats', 'High in sodium and preservatives, linked to inflammation.')">
+                <img src="{{ url_for('static', filename='healthpics/meat.jpg') }}" alt="Processed Meats" onerror="this.src='https://via.placeholder.com/300x200?text=Processed+Meats'">
+                <h3>Processed Meats</h3>
+                <p>Linked to inflammation. Avoid!</p>
+              </div>
+            </div>
+            <button onclick="prevSlide('unhealthyCarousel')" class="carousel-arrow left-0">❮</button>
+            <button onclick="nextSlide('unhealthyCarousel')" class="carousel-arrow right-0">❯</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Popup -->
+  <div id="popupOverlay" class="popup-overlay" onclick="closePopup()">
+    <div class="popup" onclick="event.stopPropagation()">
+      <h3 id="popupTitle"></h3>
+      <p id="popupText"></p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>HealthScan</h3>
+        <p>Empowering early detection with AI & ML technology.<br>Stay informed. Stay healthy.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{{ url_for('about') }}">About</a></li>
+          <li><a href="{{ url_for('blog') }}">Blog</a></li>
+          <li><a href="{{ url_for('podcast') }}">Podcast</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Us</h4>
+        <p>Email: yashsavithakur99@gmail.com</p>
+        <p>Email: tanushreeganju779@gmail.com</p>
+        <p>Phone: +1 (555) 123-4567</p>
+        <p>24/7 Support Available</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 HealthScan. All rights reserved.</p>
+    </div>
+    <div class="footer-socials">
+      <a href="https://github.com/PRASAVI-bondstrong" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/yashsavi-thakur-94312b291/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.section').forEach(section => {
+      observer.observe(section);
+    });
+
+    // Carousel functionality
+    function setupCarousel(id) {
+      const slider = document.getElementById(id);
+      if (!slider) return;
+      const slides = slider.children;
+      const firstClone = slides[0].cloneNode(true);
+      const lastClone = slides[slides.length - 1].cloneNode(true);
+
+      firstClone.setAttribute('data-clone', 'first');
+      lastClone.setAttribute('data-clone', 'last');
+
+      slider.appendChild(firstClone);
+      slider.insertBefore(lastClone, slides[0]);
+
+      slider.setAttribute("data-index", 1);
+      slider.style.transform = `translateX(-${100}%)`;
+
+      let index = 1;
+      let slideCount = slides.length;
+
+      slider.addEventListener("transitionend", () => {
+        if (slider.children[index].getAttribute("data-clone") === "first") {
+          slider.style.transition = "none";
+          index = 1;
+          slider.style.transform = `translateX(-${index * 100}%)`;
+          slider.setAttribute("data-index", index);
+        }
+        if (slider.children[index].getAttribute("data-clone") === "last") {
+          slider.style.transition = "none";
+          index = slideCount - 2;
+          slider.style.transform = `translateX(-${index * 100}%)`;
+          slider.setAttribute("data-index", index);
+        }
+      });
+    }
+
+    function nextSlide(id) {
+      const slider = document.getElementById(id);
+      let index = parseInt(slider.getAttribute("data-index"));
+      index++;
+      slider.style.transition = "transform 0.5s ease-in-out";
+      slider.style.transform = `translateX(-${index * 100}%)`;
+      slider.setAttribute("data-index", index);
+    }
+
+    function prevSlide(id) {
+      const slider = document.getElementById(id);
+      let index = parseInt(slider.getAttribute("data-index"));
+      index--;
+      slider.style.transition = "transform 0.5s ease-in-out";
+      slider.style.transform = `translateX(-${index * 100}%)`;
+      slider.setAttribute("data-index", index);
+    }
+
+    function showPopup(title, text) {
+      document.getElementById("popupTitle").innerText = title;
+      document.getElementById("popupText").innerText = text;
+      document.getElementById("popupOverlay").classList.add("active");
+    }
+
+    function closePopup() {
+      document.getElementById("popupOverlay").classList.remove("active");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setupCarousel("healthyCarousel");
+      setupCarousel("unhealthyCarousel");
+    });
+  </script>
+</body>
+</html>

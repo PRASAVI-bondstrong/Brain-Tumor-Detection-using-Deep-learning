@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivational Podcast</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="TumorTracker.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+
+   <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+                <span><i class="fas fa-envelope"></i> info@healthscan.com</span>
+            </div>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/yashsavi-thakur-94312b291/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/PRASAVI-bondstrong/Brain-Tumor-Detection-using-Deep-learning" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/?next=%2F" target="_blank"><i class="fab fa-instagram"></i></a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i> HealthScan
+            </div>
+            <nav>
+                <!-- Updated navigation to include all pages -->
+                <ul class="nav-menu">
+                    <li><a href="TumorTracker.html">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Program.html">Programs</a></li>
+                    <li><a href="Plans.html">Plans</a></li>
+                    <li><a href="Blog.html">Blog</a></li>
+                    <li><a href="Podcast.html">Podcast</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="yash.html">Login</a></li>
+    <li> <a href="http://127.0.0.1:5000/">
+        <i class="fas fa-sign-in-alt"></i> Scan MRI 🧠
+      </a>
+    </li>           
+              </ul>
+            </nav>
+        </div>
+    </header>
+
+
+  
+  <div class="container mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold text-center text-gray-800">Motivational Podcast</h1>
+      <a href="{{ url_for('index') }}" class="text-blue-600 hover:underline">Back to Home</a>
+    </header>
+    <main>
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold text-gray-700 mb-4">Inspirational Content for Strength and Hope</h2>
+        <p class="text-gray-600 mb-4">Welcome to our podcast page, featuring motivational songs and videos to uplift and inspire those affected by brain tumors. This curated selection aims to provide encouragement and emotional support.</p>
+      </section>
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Song 1 -->
+        <div class="bg-white p-4 rounded-lg shadow-md">
+          <h3 class="text-xl font-medium text-gray-800">Song: "Rise Up" by Andra Day</h3>
+          <p class="text-gray-600 mb-2">A powerful anthem about resilience and overcoming challenges, perfect for those facing tough times.</p>
+
+
+          <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0tV8pOpiNsKqUys0ilUcXz?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <!-- Song 2 -->
+        <div class="bg-white p-4 rounded-lg shadow-md">
+          <h3 class="text-xl font-medium text-gray-800">Song: "Stronger" by Kelly Clarkson</h3>
+          <p class="text-gray-600 mb-2">An empowering song about finding inner strength and perseverance.</p>
+         <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1nInOsHbtotAmEOQhtvnzP?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+        <!-- Video 1 -->
+        <div class="bg-white p-4 rounded-lg shadow-md">
+          <h3 class="text-xl font-medium text-gray-800">Video: "The Power of Positivity" - TEDx Talk</h3>
+          <p class="text-gray-600 mb-2">A motivational TEDx talk about maintaining hope and positivity during difficult times.</p>
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/gtkZ1qZDMUw?si=jrjVOkfx4PhO6t_M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <!-- Video 2 -->
+        <div class="bg-white p-4 rounded-lg shadow-md">
+          <h3 class="text-xl font-medium text-gray-800">Video: "Overcoming Adversity" - Patient Story</h3>
+          <p class="text-gray-600 mb-2">A heartfelt story of a brain tumor survivor sharing their journey of resilience.</p>
+         <iframe width="560" height="315" src="https://www.youtube.com/embed/gMvMW6YNXxI?si=vYQYXU4KScgb0OZ_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+         </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
